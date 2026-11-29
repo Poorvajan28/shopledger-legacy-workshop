@@ -111,3 +111,23 @@ test('invoice keeps a historical billed total when its coupon is no longer activ
     { subtotal: 1000, discount: 200, tax: 40, cgst: 20, sgst: 20, total: 840 }
   );
 });
+
+test('invoice GST rows reconcile to the historical billed GST when a coupon is no longer active', function () {
+  var order = {
+    items: [
+      { id: 7, name: 'Rice', hsn: '1006', price: 600, qty: 1 },
+      { id: 8, name: 'Dal', hsn: '0713', price: 400, qty: 1 }
+    ],
+    coupon: 'DIWALI20',
+    subtotal: 1000,
+    discount: 200,
+    tax: 40,
+    total: 840
+  };
+  var invoiceFigures = invoice.computeInvoiceFigures(order);
+  var rowTax = invoiceFigures.rows.reduce(function (sum, row) {
+    return sum + row.lineTax;
+  }, 0);
+
+  assert.equal(rowTax, invoiceFigures.tax);
+});
