@@ -2,7 +2,7 @@
 
 ## Stack
 
-- Node.js application using Express and `body-parser`.
+- Node.js 20+ application using Express 4 and `body-parser`.
 - A static browser UI in `public/` communicates with JSON endpoints under `/api`.
 - Business data is stored locally in `data/db.json`.
 
@@ -18,7 +18,7 @@
 ## Commands
 
 - `npm start` — runs `node server.js` (the configured default port is 3000).
-- `npm test` — currently exits with an error because no test command is configured.
+- `npm test` — runs the `node:test` suite.
 
 ## Change rules
 
